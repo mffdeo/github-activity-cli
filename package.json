@@ -1,0 +1,14 @@
+{
+    "name": "github-activity-cli",
+    "version": "1.0.0",
+    "description": "CLI para buscar atividades de usuários no GitHub",
+    "main": "index.js",
+    "bin": {
+        "github-activity": "./index.js"
+    },
+    "scripts": {
+        "start": "node index.js"
+    },
+    "author": "Marcos Oliveira",
+    "license": "MIT"
+}
