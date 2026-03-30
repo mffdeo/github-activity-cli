@@ -93,6 +93,16 @@ Este projeto reforça conceitos fundamentais de backend:
 
 ---
 
+## ⚠️ Nota
+
+Até o momento, nos testes realizados, a API do GitHub não retorna a quantidade de commits nos eventos de push.
+
+Por isso, o CLI pode exibir apenas:
+
+- `Pushed commits to user/repo`
+
+---
+
 ## 👨‍💻 Autor
 
 Marcos Oliveira

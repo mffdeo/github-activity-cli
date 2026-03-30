@@ -22,13 +22,15 @@ async function getActivity() {
       const repo = event.repo.name;
 
       switch (event.type) {
-        case "PushEvent":
-          const commits = event.payload?.commits?.length || 0;
-          console.log(`- Pushed ${commits} commits to ${repo}`);
-          break;
+      case "PushEvent":
+        const commits = event.payload?.size || 0;
+        console.log(`- Pushed ${commits} commits to ${repo}`);
+        break;
 
         case "IssuesEvent":
-          console.log(`- Opened a new issue in ${repo}`);
+          if (event.payload?.action === "opened") {
+            console.log(`- Opened a new issue in ${repo}`);
+          }
           break;
 
         case "WatchEvent":
@@ -36,13 +38,14 @@ async function getActivity() {
           break;
 
         default:
+          // opcional: ignorar ou mostrar genérico
           console.log(`- Did ${event.type} in ${repo}`);
       }
     });
 
   } catch (error) {
-  console.log("Erro real:", error);
-}
+    console.log("Erro real:", error);
+  }
 }
 
 getActivity();
